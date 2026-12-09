@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STATIC YOUTH ODREY</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #111;
+  --panel: #1b1b1b;
+  --white: #e9e5dc;
+  --red: #c52b27;
+  --muted: #aaa69e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button { cursor: pointer; font-family: inherit; }
+
+.topline {
+  background: var(--red);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #111e;
+  border-bottom: 1px solid #393632;
+  backdrop-filter: blur(12px);
+}
+
+nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  font: 900 25px 'Barlow Condensed';
+  letter-spacing: 1.5px;
+  line-height: .9;
+}
+
+.logo span { color: var(--red); }
+
+.navlinks {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.cart-btn, .btn {
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--white);
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.cart-btn:hover, .btn:hover {
+  background: var(--white);
+  color: #111;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 75% 45%, #4a201e 0, transparent 42%),
+    linear-gradient(115deg, #151515, #281412);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #393632;
+}
+
+.hero:after {
+  content: "SY";
+  position: absolute;
+  right: 5%;
+  bottom: -100px;
+  font: 900 clamp(240px, 38vw, 540px)/.8 'Barlow Condensed';
+  color: #ffffff08;
+}
+
+.hero-inner {
+  max-width: 1180px;
+  width: 100%;
+  margin: auto;
+  padding: 80px 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #e56b62;
+  font-weight: bold;
+}
+
+h1 {
+  font: 900 clamp(66px, 12vw, 145px)/.78 'Barlow Condensed';
+  margin: 24px 0;
+  text-transform: uppercase;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--red);
+  display: block;
+}
+
+.hero p {
+  max-width: 430px;
+  color: #c3beb5;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 28px 0;
+}
+
+/* CATALOG */
+
+.section {
+  max-width: 1180px;
+  margin: auto;
+  padding: 76px 22px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.kicker {
+  color: #e56b62;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h2 {
+  font: 800 clamp(38px, 6vw, 64px)/.95 'Barlow Condensed';
+  margin: 10px 0 0;
+  text-transform: uppercase;
+}
+
+.section-note {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.product {
+  background: var(--panel);
+  border: 1px solid #393632;
+}
+
+.product-photo {
+  height: 310px;
+  background: linear-gradient(145deg, #292725, #111);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-fallback {
+  position: absolute;
+  text-align: center;
+  color: #5f5a54;
+  font: 900 48px 'Barlow Condensed';
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--red);
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.product-info { padding: 15px; }
+
+.product-name {
+  font: 700 21px 'Barlow Condensed';
+  text-transform: uppercase;
+}
+
+.product-meta {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 6px 0 14px;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.add {
+  border: 1px solid var(--red);
+  background: var(--red);
+  color: white;
+  padding: 9px 10px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* STORY */
+
+.manifesto {
+  background: #ded9cf;
+  color: #151515;
+  padding: 60px 22px;
+}
+
+.manifesto-inner {
+  max-width: 1180px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.manifesto h2 {
+  font-size: clamp(45px, 7vw, 82px);
+}
+
+.manifesto p {
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* TESTIMONIAL */
+
+.video-wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 75px 22px;
+}
+
+.video-box {
+  margin-top: 25px;
+  max-width: 380px;
+  aspect-ratio: 9 / 16;
+  background: #222;
+}
+
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #191919;
+  border-top: 1px solid #393632;
+}
+
+.contact-grid {
+  max-width: 1180px;
+  margin: auto;
+  padding: 55px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* CART */
+
+.cart-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100dvh;
+  width: min(420px, 100%);
+  background: #171717;
+  z-index: 30;
+  border-left: 1px solid #393632;
+  padding: 22px;
+  transform: translateX(105%);
+  transition: transform .25s;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-panel.open { transform: translateX(0); }
+
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #393632;
+  padding-bottom: 16px;
+}
+
+.cart-head h3 {
+  font: 800 30px 'Barlow Condensed';
+  margin: 0;
+}
+
+.close {
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 25px;
+}
+
+.cart-items {
+  overflow: auto;
+  flex: 1;
+  padding: 12px 0;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #393632;
+  font-size: 12px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 7px;
+}
+
+.qty button {
+  background: #292929;
+  border: 0;
+  color: white;
+  width: 24px;
+  height: 24px;
+}
+
+.cart-total {
+  border-top: 1px solid #393632;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.checkout {
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 20;
+  display: none;
+}
+
+.overlay.show { display: block; }
+
+@media(max-width:900px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .product-photo { height: 290px; }
+}
+
+@media(max-width:600px) {
+  .nav { padding: 14px; }
+  .navlinks { gap: 12px; font-size: 9px; }
+  .logo { font-size: 21px; }
+  .cart-btn { padding: 9px; font-size: 9px; }
+  .hero { min-height: 500px; }
+  .section { padding: 55px 15px; }
+  .products { gap: 9px; }
+  .product-photo { height: 220px; }
+  .product-info { padding: 11px; }
+  .product-name { font-size: 18px; }
+  .add { padding: 8px 7px; font-size: 9px; }
+  .manifesto-inner, .contact-grid { grid-template-columns: 1fr; }
+  .section-head { align-items: start; flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  INDEPENDENT STREETWEAR • MADE FOR THE RESTLESS
+</div>
+
+<header>
+<nav>
+  <a class="logo" href="#">
+    STATIC YOUTH<br><span>ODREY</span>
+  </a>
+
+  <div class="navlinks">
+    <a href="#catalog">Catalog</a>
+    <a href="#story">Our story</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <button class="cart-btn" onclick="toggleCart()">
+    BAG (<span id="cart-count">0</span>)
+  </button>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">NO RULES. NO UNIFORM.</div>
+
+    <h1>
+      WEAR YOUR
+      <em>OWN NOISE.</em>
+    </h1>
+
+    <p>
+      Alternative pieces for the ones who never really fit the frame.
+      Raw energy, everyday comfort, and a little bit of chaos.
+    </p>
+
+    <a class="btn" href="#catalog">Explore the catalog ↘</a>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="section-head">
+    <div>
+      <div class="kicker">THE DROP / 001</div>
+      <h2>Latest pieces</h2>
+    </div>
+
+    <div class="section-note">
+      Find your fit. Make it yours. Stock and prices are displayed on each item.
+    </div>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="manifesto" id="story">
+  <div class="manifesto-inner">
+    <div>
+      <div class="kicker">A LITTLE ABOUT US</div>
+      <h2>NOT MADE<br>TO FIT IN.</h2>
+    </div>
+
+    <p>
+      STATIC YOUTH ODREY is an independent clothing project inspired by
+      alternative music, underground scenes, punk attitude, and the freedom
+      to dress without asking for permission. This is not about following
+      a trend. It is about finding your own way to wear it.
+    </p>
+  </div>
+</section>
+
+<section class="video-wrap">
+  <div class="kicker">REAL WORDS / REAL PEOPLE</div>
+  <h2>Customer testimony</h2>
+
+  <div class="video-box">
+    <iframe
+      src="https://www.youtube.com/embed/CxsjV31IZdo"
+      title="Customer testimony"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-grid">
+
+    <div>
+      <div class="kicker">GET IN TOUCH</div>
+      <h2>LET'S TALK.</h2>
+
+      <p>
+        Questions about size, stock, or your order?
+        Contact us through WhatsApp.
+      </p>
+
+      <a class="btn"
+         href="https://wa.me/6289506172560"
+         target="_blank">
+        WhatsApp us ↗
+      </a>
+    </div>
+
+    <div>
+      <div class="kicker">STORE LOCATION</div>
+      <h2>BOGOR, ID.</h2>
+
+      <p>
+        Perumahan Taman Heulang, area Air Mancur,
+        Bogor Kota, Jawa Barat, Indonesia.
+      </p>
+
+      <a class="btn"
+         href="https://www.google.com/maps/search/?api=1&query=Perumahan+Taman+Heulang+Air+Mancur+Bogor+Kota"
+         target="_blank">
+        Open map ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  STATIC YOUTH ODREY © 2026 — STAY LOUD, STAY YOURSELF.
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+
+  <div class="cart-head">
+    <h3>YOUR BAG</h3>
+    <button class="close" onclick="toggleCart()">×</button>
+  </div>
+
+  <div class="cart-items" id="cart-items"></div>
+
+  <div class="cart-total">
+    <span>TOTAL</span>
+    <span id="cart-total">Rp0</span>
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    CHECKOUT VIA WHATSAPP ↗
+  </button>
+
+</aside>
+
+<script>
+
+// EDIT PRODUK DI BAGIAN INI
+
+const products = [
+  {name:"Distortion Tee",price:125000,category:"Graphic tee",image:"images/product-01.jpg"},
+  {name:"After Hours Shirt",price:145000,category:"Alternative wear",image:"images/product-02.jpg"},
+  {name:"Static Logo Tee",price:110000,category:"Essential",image:"images/product-03.jpg"},
+  {name:"Broken System Top",price:135000,category:"Grunge series",image:"images/product-04.jpg"},
+  {name:"Noise Maker Tee",price:125000,category:"Graphic tee",image:"images/product-05.jpg"},
+  {name:"Midnight Layer",price:165000,category:"Layering piece",image:"images/product-06.jpg"},
+  {name:"Dead Signal Shirt",price:150000,category:"Alternative wear",image:"images/product-07.jpg"},
+  {name:"Youth Riot Tee",price:120000,category:"Punk series",image:"images/product-08.jpg"},
+  {name:"No Sleep Top",price:140000,category:"Grunge series",image:"images/product-09.jpg"},
+  {name:"Last Exit Tee",price:115000,category:"Graphic tee",image:"images/product-10.jpg"}
+];
+
+let cart = [];
+
+const rupiah = n =>
+  new Intl.NumberFormat("id-ID", {
+    style:"currency",
+    currency:"IDR",
+    maximumFractionDigits:0
+  }).format(n);
+
+function renderProducts() {
+  document.getElementById("products").innerHTML =
+    products.map((p,i) => `
+      <article class="product">
+
+        <div class="product-photo">
+          <div class="photo-fallback">SY</div>
+
+          <img src="${p.image}"
+               alt="${p.name}"
+               onerror="this.style.display='none'">
+
+          ${i===0 ? '<span class="tag">NEW DROP</span>' : ''}
+        </div>
+
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-meta">${p.category}</div>
+
+          <div class="product-bottom">
+            <span class="price">${rupiah(p.price)}</span>
+            <button class="add" onclick="addToCart(${i})">
+              ADD +
+            </button>
+          </div>
+        </div>
+
+      </article>
+    `).join("");
+}
+
+function addToCart(index) {
+  const found = cart.find(x => x.index === index);
+
+  if(found) {
+    found.qty++;
+  } else {
+    cart.push({index,qty:1});
+  }
+
+  renderCart();
+}
+
+function changeQty(index,delta) {
+  const item = cart.find(x => x.index === index);
+
+  if(!item) return;
+
+  item.qty += delta;
+
+  if(item.qty <= 0) {
+    cart = cart.filter(x => x.index !== index);
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const count = cart.reduce((s,x) => s+x.qty,0);
+
+  const total = cart.reduce(
+    (s,x) => s+products[x.index].price*x.qty,0
+  );
+
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("cart-total").textContent = rupiah(total);
+
+  document.getElementById("cart-items").innerHTML =
+    cart.length
+    ? cart.map(x => `
+      <div class="cart-item">
+
+        <div>
+          <strong>${products[x.index].name}</strong>
+
+          <div class="qty">
+            <button onclick="changeQty(${x.index},-1)">−</button>
+            <span>${x.qty}</span>
+            <button onclick="changeQty(${x.index},1)">+</button>
+          </div>
+        </div>
+
+        <strong>${rupiah(products[x.index].price*x.qty)}</strong>
+
+      </div>
+    `).join("")
+    : '<p style="color:#aaa;font-size:13px">Your bag is empty.</p>';
+}
+
+function toggleCart() {
+  document.getElementById("cart-panel").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+
+function checkout() {
+  if(!cart.length) {
+    alert("Keranjang masih kosong.");
+    return;
+  }
+
+  const lines = cart.map(x =>
+    `- ${products[x.index].name} x${x.qty} = ${rupiah(products[x.index].price*x.qty)}`
+  );
+
+  const total = cart.reduce(
+    (s,x) => s+products[x.index].price*x.qty,0
+  );
+
+  const message =
+    "Halo STATIC YOUTH ODREY, saya mau order:\n" +
+    lines.join("\n") +
+    "\n\nTotal: " + rupiah(total) +
+    "\n\nMohon info ketersediaan dan cara pembayarannya.";
+
+  window.open(
+    "https://wa.me/6289506172560?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
